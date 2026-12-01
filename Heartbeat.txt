@@ -1,0 +1,7 @@
+Request from the charging station
+[2,"19223202","Heartbeat",{}]
+
+Server response
+[3,"19223202",{"currentTime":"2026-12-01T09:20:00.000Z"}]
+
+The station sends Heartbeat every interval seconds from the BootNotification response (variable HeartbeatInterval of the component OCPPCommCtrlr, see SetVariables.txt). The server answers with its current time in UTC.

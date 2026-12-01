@@ -1,0 +1,15 @@
+Faults and alarms are reported with NotifyEvent (in OCPP 1.6J it was errorCode in StatusNotification). The event is attached to a component of the station Device Model.
+
+Request from the charging station
+[2,"19223230","NotifyEvent",{"generatedAt":"2026-12-01T13:05:00.000Z","seqNo":0,"eventData":[{"eventId":1001,"timestamp":"2026-12-01T13:05:00.000Z","trigger":"Delta","actualValue":"Faulted","techCode":"GroundFailure","techInfo":"RCD tripped","eventNotificationType":"HardWiredNotification","component":{"name":"Connector","evse":{"id":1,"connectorId":1}},"variable":{"name":"AvailabilityState"}}]}]
+
+Server response
+[3,"19223230",{}]
+
+The problem is solved (cause - the eventId of the original problem, cleared - true):
+
+[2,"19223231","NotifyEvent",{"generatedAt":"2026-12-01T13:20:00.000Z","seqNo":0,"eventData":[{"eventId":1002,"cause":1001,"cleared":true,"timestamp":"2026-12-01T13:20:00.000Z","trigger":"Delta","actualValue":"Available","eventNotificationType":"HardWiredNotification","component":{"name":"Connector","evse":{"id":1,"connectorId":1}},"variable":{"name":"AvailabilityState"}}]}]
+
+[3,"19223231",{}]
+
+techCode and techInfo are vendor specific texts - save them for the service team. A big report can be split into several messages: tbc = true means "to be continued", seqNo counts the parts from 0.

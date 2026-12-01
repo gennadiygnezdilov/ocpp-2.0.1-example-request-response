@@ -1,0 +1,24 @@
+Turn the charging station on or off
+
+Turn off the whole station
+
+Request from the server
+[2,"52011004","ChangeAvailability",{"operationalStatus":"Inoperative"}]
+
+Charging station response
+[3,"52011004",{"status":"Accepted"}]
+
+Turn on the whole station
+
+[2,"52011005","ChangeAvailability",{"operationalStatus":"Operative"}]
+
+[3,"52011005",{"status":"Accepted"}]
+
+Turn off only EVSE 1 (or one connector - add "connectorId")
+
+[2,"52011006","ChangeAvailability",{"operationalStatus":"Inoperative","evse":{"id":1}}]
+
+[3,"52011006",{"status":"Scheduled"}]
+
+Without evse - the whole station. Scheduled - a transaction is running, the station changes availability after it ends. Rejected - the station cannot do it.
+After the change the station sends StatusNotification with Unavailable or Available.

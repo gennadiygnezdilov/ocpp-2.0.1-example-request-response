@@ -1,0 +1,16 @@
+Request from the charging station
+[2,"19223201","BootNotification",{"reason":"PowerUp","chargingStation":{"model":"AC22-T2","vendorName":"Vekon","serialNumber":"VK22-000123","firmwareVersion":"1.4.2","modem":{"iccid":"8938003992211234567","imsi":"250011234567890"}}}]
+
+Server response
+[3,"19223201",{"currentTime":"2026-12-01T09:15:00.000Z","interval":300,"status":"Accepted"}]
+
+In the server response, set the current time (UTC) and the heartbeat interval in seconds. The charging station synchronizes its clock with currentTime.
+
+reason - why the station (re)started: PowerUp, RemoteReset, LocalReset, ScheduledReset, FirmwareUpdate, ApplicationReset, Watchdog, Triggered, Unknown.
+model and vendorName are required, serialNumber, firmwareVersion and modem (SIM card iccid / imsi) are optional.
+
+If the station is not registered yet, answer Pending. While Pending the station only answers requests from the server, so you can configure it (SetVariables, GetBaseReport) and accept it later. interval is then the time in seconds after which the station repeats BootNotification:
+
+[3,"19223201",{"currentTime":"2026-12-01T09:15:00.000Z","interval":60,"status":"Pending","statusInfo":{"reasonCode":"NotRegistered","additionalInfo":"The charging station is not registered in the CSMS yet"}}]
+
+With status Rejected the station sends nothing else and repeats BootNotification after interval seconds.

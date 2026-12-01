@@ -1,0 +1,8 @@
+Request from the charging station
+[2,"19223220","MeterValues",{"evseId":1,"meterValue":[{"timestamp":"2026-12-01T12:00:00.000Z","sampledValue":[{"value":29870.0,"measurand":"Energy.Active.Import.Register","context":"Sample.Clock","unitOfMeasure":{"unit":"Wh"}}]}]}]
+
+Server response
+[3,"19223220",{}]
+
+In OCPP 2.0.1 the meter values of a transaction come in TransactionEvent (Updated). MeterValues is used for readings outside a transaction: clock-aligned readings (component AlignedDataCtrlr) or after TriggerMessage.
+evseId 0 - the main meter of the whole charging station.

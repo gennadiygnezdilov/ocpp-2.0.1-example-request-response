@@ -1,0 +1,12 @@
+Change the settings of the station. In OCPP 1.6J it was ChangeConfiguration with one key. In OCPP 2.0.1 every setting is a variable of a component (Device Model), several settings can be changed in one request.
+
+Request from the server
+[2,"52011014","SetVariables",{"setVariableData":[{"component":{"name":"OCPPCommCtrlr"},"variable":{"name":"HeartbeatInterval"},"attributeValue":"300"},{"component":{"name":"SampledDataCtrlr"},"variable":{"name":"TxUpdatedInterval"},"attributeValue":"60"},{"component":{"name":"SampledDataCtrlr"},"variable":{"name":"TxUpdatedMeasurands"},"attributeValue":"Energy.Active.Import.Register,Power.Active.Import,Current.Import,Voltage"}]}]
+
+Charging station response
+[3,"52011014",{"setVariableResult":[{"attributeStatus":"Accepted","component":{"name":"OCPPCommCtrlr"},"variable":{"name":"HeartbeatInterval"}},{"attributeStatus":"Accepted","component":{"name":"SampledDataCtrlr"},"variable":{"name":"TxUpdatedInterval"}},{"attributeStatus":"Accepted","component":{"name":"SampledDataCtrlr"},"variable":{"name":"TxUpdatedMeasurands"}}]}]
+
+HeartbeatInterval - heartbeat interval in seconds; TxUpdatedInterval - how often (seconds) TransactionEvent Updated with meter values is sent during charging; TxUpdatedMeasurands - which values it contains.
+attributeValue is always a string. attributeType (Actual, Target, MinSet, MaxSet) - if omitted, Actual.
+attributeStatus: Accepted, Rejected, UnknownComponent, UnknownVariable, NotSupportedAttributeType, RebootRequired (the new value works after Reset).
+The list of components and variables of a station - GetBaseReport.txt.

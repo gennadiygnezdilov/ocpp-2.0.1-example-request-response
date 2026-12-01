@@ -1,0 +1,15 @@
+Request from the server
+[2,"52011007","Reset",{"type":"OnIdle"}]
+
+Charging station response
+[3,"52011007",{"status":"Accepted"}]
+
+Restart immediately, running transactions are stopped:
+
+[2,"52011008","Reset",{"type":"Immediate"}]
+
+[3,"52011008",{"status":"Accepted"}]
+
+type: OnIdle - restart when there are no running transactions (status Scheduled while charging is in progress), Immediate - restart now. In OCPP 1.6J these were Soft / Hard.
+evseId - restart only one EVSE, if the station supports it.
+After the restart the station sends BootNotification with reason RemoteReset.

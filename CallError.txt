@@ -1,0 +1,34 @@
+Every OCPP 2.0.1 message is a JSON array:
+CALL       [2,"<messageId>","<Action>",{payload}]
+CALLRESULT [3,"<messageId>",{payload}]
+CALLERROR  [4,"<messageId>","<errorCode>","<errorDescription>",{errorDetails}]
+messageId - unique string up to 36 characters; the response must contain exactly the same messageId as the request. Do not send the next CALL before the response to the previous one is received (or timed out).
+
+A required field is missing (reason in BootNotification)
+
+Request from the charging station
+[2,"19223290","BootNotification",{"chargingStation":{"model":"AC22-T2","vendorName":"Vekon"}}]
+
+Server response
+[4,"19223290","OccurrenceConstraintViolation","Required property 'reason' is missing",{}]
+
+The action is unknown to the receiver
+
+Request from the charging station
+[2,"19223291","GetSolarForecast",{}]
+
+Server response
+[4,"19223291","NotImplemented","Unknown action GetSolarForecast",{}]
+
+errorCode:
+FormatViolation - the payload is not valid JSON or does not match the message structure (in OCPP 1.6J - FormationViolation)
+GenericError - any other error
+InternalError - an internal error of the receiver
+MessageTypeNotSupported - unknown message type number (not 2, 3 or 4)
+NotImplemented - the action is unknown
+NotSupported - the action is known but not supported
+OccurrenceConstraintViolation - a required field is missing or a field occurs too often (in OCPP 1.6J - OccurenceConstraintViolation)
+PropertyConstraintViolation - a field has a wrong value
+ProtocolError - the payload is incomplete
+SecurityError - a security problem
+TypeConstraintViolation - a field has a wrong data type, for example "evseId":"1" instead of 1

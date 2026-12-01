@@ -1,0 +1,7 @@
+Request from the server
+[2,"52011011","CancelReservation",{"reservationId":7}]
+
+Charging station response
+[3,"52011011",{"status":"Accepted"}]
+
+Rejected - the station has no reservation with this id. After the cancellation the station sends StatusNotification Available.

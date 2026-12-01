@@ -1,0 +1,7 @@
+Request from the charging station
+[2,"19223250","ReservationStatusUpdate",{"reservationId":7,"reservationUpdateStatus":"Expired"}]
+
+Server response
+[3,"19223250",{}]
+
+reservationUpdateStatus: Expired - the time is over, Removed - the reservation was removed on the station (for example, the EVSE became unavailable).

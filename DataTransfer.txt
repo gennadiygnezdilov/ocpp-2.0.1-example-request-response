@@ -1,0 +1,16 @@
+Exchange of vendor specific data that is not described in OCPP. Works in both directions.
+
+Request from the charging station
+[2,"19223280","DataTransfer",{"vendorId":"com.vekon","messageId":"DisplayLanguage","data":{"language":"en"}}]
+
+Server response
+[3,"19223280",{"status":"Accepted"}]
+
+Request from the server
+[2,"52011017","DataTransfer",{"vendorId":"com.example.csms","messageId":"SetQRCode","data":{"evseId":1,"url":"https://example.com/start?station=CS-0001&evse=1"}}]
+
+Charging station response
+[3,"52011017",{"status":"UnknownVendorId"}]
+
+vendorId is required (the reversed domain of the company is recommended), messageId and data are optional, data can be any JSON value.
+status: Accepted, Rejected, UnknownMessageId, UnknownVendorId.

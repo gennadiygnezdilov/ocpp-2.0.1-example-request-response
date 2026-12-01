@@ -1,0 +1,13 @@
+Request from the charging station
+[2,"19223270","NotifyReport",{"requestId":1,"generatedAt":"2026-12-01T16:10:00.000Z","seqNo":0,"tbc":true,"reportData":[{"component":{"name":"OCPPCommCtrlr"},"variable":{"name":"HeartbeatInterval"},"variableAttribute":[{"type":"Actual","value":"300","mutability":"ReadWrite","persistent":true,"constant":false}],"variableCharacteristics":{"unit":"s","dataType":"integer","supportsMonitoring":false}},{"component":{"name":"EVSE","evse":{"id":1}},"variable":{"name":"Power"},"variableAttribute":[{"type":"MaxSet","value":"22000","mutability":"ReadOnly"}],"variableCharacteristics":{"unit":"W","dataType":"decimal","supportsMonitoring":false}}]}]
+
+Server response
+[3,"19223270",{}]
+
+The last part of the report (tbc - false):
+
+[2,"19223271","NotifyReport",{"requestId":1,"generatedAt":"2026-12-01T16:10:01.000Z","seqNo":1,"tbc":false,"reportData":[{"component":{"name":"AuthCtrlr"},"variable":{"name":"AuthorizeRemoteStart"},"variableAttribute":[{"type":"Actual","value":"false","mutability":"ReadWrite"}],"variableCharacteristics":{"dataType":"boolean","supportsMonitoring":false}}]}]
+
+[3,"19223271",{}]
+
+tbc = true - "to be continued", more parts follow; seqNo counts the parts from 0. mutability: ReadOnly, WriteOnly, ReadWrite - only ReadWrite and WriteOnly variables can be changed with SetVariables.

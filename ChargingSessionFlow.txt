@@ -1,0 +1,11 @@
+The order of messages in a typical charging session (TxStartPoint = EVConnected, the transaction starts when the cable is plugged in):
+
+1. Station start: BootNotification -> Accepted, StatusNotification Available for every connector, then Heartbeat every interval seconds.
+2. The driver plugs in the cable: StatusNotification Occupied, TransactionEvent Started (triggerReason CablePluggedIn).
+3. Authorization: the card - Authorize and TransactionEvent Updated (Authorized); or the app - RequestStartTransaction from the server and TransactionEvent with triggerReason RemoteStart and remoteStartId.
+4. Charging: TransactionEvent Updated (ChargingStateChanged, chargingState Charging), then TransactionEvent Updated (MeterValuePeriodic) every TxUpdatedInterval seconds.
+5. Stop: the card - TransactionEvent Ended (StopAuthorized); the app - RequestStopTransaction and TransactionEvent Ended (RemoteStop); the cable is pulled out - TransactionEvent Ended (EVDeparted, stoppedReason EVDisconnected).
+6. The cable is unplugged: StatusNotification Available.
+
+When exactly a transaction starts and ends is set by the variables TxStartPoint and TxStopPoint of the component TxCtrlr (values: ParkingBayOccupancy, EVConnected, Authorized, DataSigned, PowerPathClosed, EnergyTransfer). Read them with GetVariables, the server logic must work for any of them.
+All messages - in the files with the same names.

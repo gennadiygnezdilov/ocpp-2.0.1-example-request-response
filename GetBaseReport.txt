@@ -1,0 +1,11 @@
+Ask the station for the list of all its components and variables (Device Model)
+
+Request from the server
+[2,"52011016","GetBaseReport",{"requestId":1,"reportBase":"ConfigurationInventory"}]
+
+Charging station response
+[3,"52011016",{"status":"Accepted"}]
+
+reportBase: ConfigurationInventory - all settings that can be changed, FullInventory - everything, SummaryInventory - short report (availability and problems).
+status: Accepted, Rejected, NotSupported, EmptyResultSet.
+After the response the station sends the report itself with one or several NotifyReport messages with the same requestId (see NotifyReport.txt).

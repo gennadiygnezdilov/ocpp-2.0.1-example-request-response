@@ -1,0 +1,10 @@
+Read the settings and state of the station. In OCPP 1.6J it was GetConfiguration.
+
+Request from the server
+[2,"52011015","GetVariables",{"getVariableData":[{"component":{"name":"OCPPCommCtrlr"},"variable":{"name":"HeartbeatInterval"}},{"component":{"name":"ChargingStation"},"variable":{"name":"AvailabilityState"}},{"component":{"name":"EVSE","evse":{"id":1}},"variable":{"name":"Power"},"attributeType":"MaxSet"},{"component":{"name":"OCPPCommCtrlr"},"variable":{"name":"SolarPanelAngle"}}]}]
+
+Charging station response
+[3,"52011015",{"getVariableResult":[{"attributeStatus":"Accepted","attributeValue":"300","component":{"name":"OCPPCommCtrlr"},"variable":{"name":"HeartbeatInterval"}},{"attributeStatus":"Accepted","attributeValue":"Available","component":{"name":"ChargingStation"},"variable":{"name":"AvailabilityState"}},{"attributeStatus":"Accepted","attributeType":"MaxSet","attributeValue":"22000","component":{"name":"EVSE","evse":{"id":1}},"variable":{"name":"Power"}},{"attributeStatus":"UnknownVariable","component":{"name":"OCPPCommCtrlr"},"variable":{"name":"SolarPanelAngle"}}]}]
+
+EVSE 1 Power MaxSet - maximum power of the EVSE in W.
+attributeStatus: Accepted, Rejected, UnknownComponent, UnknownVariable, NotSupportedAttributeType. Without Accepted there is no attributeValue.

@@ -1,0 +1,18 @@
+Stop charging from the server (mobile app). In OCPP 1.6J it was RemoteStopTransaction.
+
+Request from the server
+[2,"52011003","RequestStopTransaction",{"transactionId":"b2d74c10-5e8a-4f3b-8c21-9d0e6a7f3c55"}]
+
+Charging station response
+[3,"52011003",{"status":"Accepted"}]
+
+The station stops charging and ends the transaction:
+
+Request from the charging station
+[2,"19223241","TransactionEvent",{"eventType":"Ended","timestamp":"2026-12-01T14:30:00.000Z","triggerReason":"RemoteStop","seqNo":8,"transactionInfo":{"transactionId":"b2d74c10-5e8a-4f3b-8c21-9d0e6a7f3c55","chargingState":"EVConnected","stoppedReason":"Remote","timeSpentCharging":1780},"meterValue":[{"timestamp":"2026-12-01T14:30:00.000Z","sampledValue":[{"value":40915.0,"measurand":"Energy.Active.Import.Register","context":"Transaction.End","unitOfMeasure":{"unit":"Wh"}}]}]}]
+
+Server response
+[3,"19223241",{}]
+
+transactionId - the id created by the station (from TransactionEvent or from the RequestStartTransaction response).
+Rejected - there is no such transaction on the station.
